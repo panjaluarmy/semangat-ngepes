@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Roda Undian Tim</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⚽</div>
+        <div>
+          <p class="eyebrow">Match day randomizer</p>
+          <h1>Roda Undian Tim</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="sound-button" id="soundButton" type="button" aria-pressed="true">🔊 Suara aktif</button>
+        <button class="reset-button" id="resetButton" type="button">↻ &nbsp;Reset daftar</button>
+      </div>
+    </header>
+
+    <section class="layout" aria-label="Undian tim">
+      <section class="panel wheel-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Putar rodanya</h2>
+            <p class="subheading">Nama tim bergulir sampai roda berhenti.</p>
+          </div>
+          <span class="status-pill" id="teamCount"></span>
+        </div>
+
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="wheel" aria-label="Roda undian tim"></canvas>
+          <div class="hub" id="wheelName" aria-hidden="true">⚽</div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div>
+            <span class="result-label" id="resultLabel">Hasil undian</span>
+            <span class="result-name" id="resultName">Siap menentukan tim?</span>
+            <span class="result-meta" id="resultGroup"></span>
+          </div>
+        </div>
+        <button class="spin-button" id="spinButton" type="button">PUTAR RODA</button>
+      </section>
+      <aside class="panel selected-panel" aria-label="Tim yang sudah terpilih">
+        <div class="selected-heading">
+          <h2>Tim terpilih</h2>
+          <span class="selected-count" id="selectedCount"></span>
+        </div>
+        <p class="selected-description">Riwayat tim yang sudah keluar dari roda.</p>
+        <button class="return-button" id="resetSelectedButton" type="button" disabled>↶ Kembalikan pilihan</button>
+        <div class="selected-list" id="selectedList" aria-live="polite"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
